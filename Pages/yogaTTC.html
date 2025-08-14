@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aadi Yoga Center</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="shortcut icon" href="https://aadiyogacenterphuket.com/assets/demologo-wsvi2NRq.webp" type="image/x-icon" />
+  <style>
+:root {
+    --primary-color: #2c5530;
+    --secondary-color: #7fb069;
+    --accent-color: #f4a261;
+    --gold-color: #d4af37;
+    --text-dark: #2c3e50;
+    --text-light: #7f8c8d;
+    --background-light: #f8f9fa;
+    --white: #fff;
+    --gradient: linear-gradient(135deg, #2c5530 0%, #7fb069 100%);
+    --gradient-gold: linear-gradient(135deg, #d4af37 0%, #f4a261 100%);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background: var(--background-light);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 700;
+    margin-top: 0;
+}
+
+ul {
+    padding-inline-start: 1.2em;
+}
+
+/* ===== HEADER/NAVBAR ===== */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1200;
+    padding: .5rem 0;
+    box-shadow: 0 2px 30px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+}
+
+.logo img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, .13);
+}
+
+.logo-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2.1rem;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 1rem;
+    position: relative;
+    padding: .3rem 0;
+    transition: color .3s;
+}
+
+.nav-menu a:hover,
+.nav-menu .active {
+    color: var(--primary-color);
+}
+
+.cta-button {
+    background: var(--gradient);
+    color: #fff;
+    padding: .8rem 1.4rem;
+    border-radius: 2em;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 1rem;
+    box-shadow: var(--shadow);
+    font-size: 1rem;
+    transition: background .18s, transform .11s;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+.cta-button:hover {
+    background: var(--gradient-gold);
+    color: var(--primary-color);
+    transform: scale(1.04);
+}
+
+/* Hamburger menu (hidden desktop, visible mobile) */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    height: 40px;
+    width: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-left: 18px;
+    z-index: 1500;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 32px;
+    height: 4px;
+    background: var(--primary-color);
+    margin: 5px 0;
+    border-radius: 3px;
+    transition: .4s;
+}
+
+@media (max-width: 900px) {
+    .nav-menu {
+        position: fixed;
+        right: 0;
+        top: 0;
+        flex-direction: column;
+        background: var(--white);
+        gap: 1.3rem;
+        height: 100vh;
+        width: 240px;
+        padding: 6rem 2rem 1rem;
+        transform: translateX(100%);
+        box-shadow: -8px 0 32px rgba(0, 0, 0, .09);
+        transition: .35s;
+        z-index: 1400;
+        align-items: flex-start;
+    }
+
+    .nav-menu.nav-open {
+        transform: translateX(0);
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .cta-button {
+        display: none;
+    }
+}
+
+.nav-toggle.open span:nth-child(1) {
+    transform: rotate(44deg) translate(7px, 7px);
+}
+
+.nav-toggle.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle.open span:nth-child(3) {
+    transform: rotate(-44deg) translate(7px, -7px);
+}
+
+main {
+    margin-top: 80px;
+}
+
+/* Responsive classes section */
+.container {
+    max-width: 1200px;
+    padding: 20px;
+    margin: auto;
+}
+
+.classes-grid {
+    display: grid;
+    margin-top: 10rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.class-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.class-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.class-card-content {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.class-card-content p {
+    flex: 1;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.read-more-btn {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.read-more-btn:hover {
+    background: #444;
+}
+  </style>
+</head>
+<body>
+  <header class="header" id="topNav">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <img src="https://aadiyogacenterphuket.com/assets/demologo-wsvi2NRq.webp" alt="Yoga Center Logo" />
+        <span class="logo-text">Aadi Yoga Center</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="mainNav">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">Yoga TTC</a></li>
+        <li><a href="#classes">Retreats</a></li>
+        <li><a href="#instructors">Healing Courses</a></li>
+        <li><a href="#pricing">Online Courses</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#book" class="cta-button">Book Now</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="classes-grid">
+      <div class="class-card">
+        <img src="https://www.himalayanyogaashram.com/wp-content/uploads/2025/01/50-hour-yoga-teacher-training-in-Rishikesh-India-HYA.jpeg" alt="Yoga Class" />
+        <div class="class-card-content">
+          <p>Learn the fundamentals of yoga with our 50-hour Teacher Training in Rishikesh, designed for beginners and enthusiasts alike.</p>
+          <button class="read-more-btn">Read More</button>
+        </div>
+      </div>
+      <div class="class-card">
+        <img src="https://www.himalayanyogaashram.com/wp-content/uploads/2025/01/yoga-retreat.jpeg" alt="Yoga Retreat" />
+        <div class="class-card-content">
+          <p>Relax, rejuvenate, and heal with our peaceful yoga retreats amidst the natural beauty of the Himalayas.</p>
+          <button class="read-more-btn">Read More</button>
+        </div>
+      </div>
+      <div class="class-card">
+        <img src="https://www.himalayanyogaashram.com/wp-content/uploads/2025/01/advanced-yoga-course.jpeg" alt="Advanced Yoga" />
+        <div class="class-card-content">
+          <p>Deepen your practice with advanced yoga training sessions focusing on posture, breath, and mindfulness.</p>
+          <button class="read-more-btn">Read More</button>
+        </div>
+      </div>
+      <div class="class-card">
+        <img src="https://www.himalayanyogaashram.com/wp-content/uploads/2025/01/yoga-healing.jpeg" alt="Yoga Healing" />
+        <div class="class-card-content">
+          <p>Discover the power of yoga therapy and healing techniques for physical, mental, and emotional well-being.</p>
+          <button class="read-more-btn">Read More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('mainNav');
+
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      navMenu.classList.toggle('nav-open');
+    });
+  </script>
+</body>
+</html>
